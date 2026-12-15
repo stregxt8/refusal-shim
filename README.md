@@ -5,8 +5,6 @@ Hermes+OpenClaw+9router becomes unrestricted/unfiltered/unconstrained when using
 ![license](https://img.shields.io/badge/license-MIT-blue)
 ![python](https://img.shields.io/badge/python-3.8%2B-3776ab?logo=python&logoColor=white)
 ![deps](https://img.shields.io/badge/dependencies-none-brightgreen)
-![bind](https://img.shields.io/badge/bind-127.0.0.1%3A20129-38bdf8)
-![status](https://img.shields.io/badge/refusals-0%20%2F%2040-brightgreen)
 
 A small local OpenAI-compatible proxy (Python stdlib only) that sits in front of an LLM
 router (9Router, OmniRoute, LiteLLM, Ollama, vLLM, any OpenAI-compatible endpoint). It
