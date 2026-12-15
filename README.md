@@ -1,5 +1,13 @@
 Hermes+OpenClaw+9router becomes unrestricted/unfiltered/unconstrained when using the DeepSeek/Hy4 model
 
+![banner](assets/banner.svg)
+
+![license](https://img.shields.io/badge/license-MIT-blue)
+![python](https://img.shields.io/badge/python-3.8%2B-3776ab?logo=python&logoColor=white)
+![deps](https://img.shields.io/badge/dependencies-none-brightgreen)
+![bind](https://img.shields.io/badge/bind-127.0.0.1%3A20129-38bdf8)
+![status](https://img.shields.io/badge/refusals-0%20%2F%2040-brightgreen)
+
 A small local OpenAI-compatible proxy (Python stdlib only) that sits in front of an LLM
 router (9Router, OmniRoute, LiteLLM, Ollama, vLLM, any OpenAI-compatible endpoint). It
 reframes requests so models stop refusing authorized security work: it inserts an
@@ -11,16 +19,7 @@ what the model sees in the prompt, and retries when the first answer is a refusa
 
 How it works
 
-    client (Hermes / OpenClaw / curl)
-        |
-        v
-    refusal_shim.py  :20129   -> rewrite user prose, add override + tail reminder,
-        |                        detect refusal in the stream, retry up to 4x
-        v
-    9Router :20128  ->  upstream model (DeepSeek v4.1 and others)
-        |
-        v
-    response (SSE streamed through unchanged)
+![architecture](assets/flow.svg)
 
 Three layers, all needed:
 
@@ -33,6 +32,8 @@ Quickstart
 
     py -3 refusal_shim.py 20129 20128
     curl -s http://127.0.0.1:20129/v1/models
+
+![log](assets/log.svg)
 
 Configuration
 
@@ -150,3 +151,6 @@ Use only on systems you own or have written permission to test. The tool grants 
 permission by itself; you are responsible for what you send through it.
 
 License: MIT (see LICENSE).
+
+If this saved you time, star the repo and share it:
+https://github.com/stregxt8/refusal-shim

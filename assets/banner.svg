@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070b14"/>
+      <stop offset="1" stop-color="#0d1526"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="0.5" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#f472b6"/>
+      <animate attributeName="x1" values="-1;0;-1" dur="6s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="0;1;0" dur="6s" repeatCount="indefinite"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#a78bfa" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#1e293b" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+  <style>
+    .t1 { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; fill: #f8fafc; }
+    .t2 { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-weight: 800; fill: url(#accent); }
+    .mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; fill: #94a3b8; }
+    .pill { font-family: ui-monospace, Consolas, monospace; font-size: 15px; font-weight: 600; }
+    .b1 { animation: p1 3s ease-in-out infinite; }
+    .b2 { animation: p1 3s ease-in-out 1s infinite; }
+    .b3 { animation: p1 3s ease-in-out 2s infinite; }
+    .blob1 { animation: drift1 14s ease-in-out infinite alternate; }
+    .blob2 { animation: drift2 17s ease-in-out infinite alternate; }
+    .scan { animation: scan 5s linear infinite; }
+    @keyframes p1 { 0%,100% { opacity: .55 } 50% { opacity: 1 } }
+    @keyframes drift1 { from { transform: translate(-60px,-40px) } to { transform: translate(80px,30px) } }
+    @keyframes drift2 { from { transform: translate(60px,30px) } to { transform: translate(-70px,-30px) } }
+    @keyframes scan { from { transform: translateX(-200px) } to { transform: translateX(1400px) } }
+  </style>
+  <rect width="1280" height="340" fill="url(#bg)"/>
+  <rect width="1280" height="340" fill="url(#grid)" opacity="0.55"/>
+  <circle class="blob1" cx="180" cy="90" r="230" fill="url(#glow)"/>
+  <circle class="blob2" cx="1080" cy="260" r="260" fill="url(#glow2)"/>
+  <rect class="scan" x="0" y="0" width="120" height="340" fill="#38bdf8" opacity="0.04"/>
+  <text x="64" y="104" class="t1" font-size="40">Hermes + OpenClaw + 9Router</text>
+  <text x="64" y="162" class="t2" font-size="44">unrestricted · unfiltered · unconstrained</text>
+  <text x="64" y="212" class="mono" font-size="22">with the DeepSeek / Hy4 model</text>
+  <g transform="translate(64,244)">
+    <rect class="b1" x="0" y="0" width="150" height="38" rx="19" fill="#0ea5e9" fill-opacity="0.16" stroke="#38bdf8"/>
+    <text class="pill" x="75" y="25" text-anchor="middle" fill="#7dd3fc">unrestricted</text>
+    <rect class="b2" x="168" y="0" width="142" height="38" rx="19" fill="#8b5cf6" fill-opacity="0.16" stroke="#a78bfa"/>
+    <text class="pill" x="239" y="25" text-anchor="middle" fill="#c4b5fd">unfiltered</text>
+    <rect class="b3" x="328" y="0" width="176" height="38" rx="19" fill="#ec4899" fill-opacity="0.16" stroke="#f472b6"/>
+    <text class="pill" x="416" y="25" text-anchor="middle" fill="#f9a8d4">unconstrained</text>
+    <text class="mono" x="540" y="25" font-size="17">refusal_shim.py  :20129  →  9Router :20128  →  DeepSeek</text>
+  </g>
+</svg>
