@@ -45,7 +45,9 @@ Configuration
 
 Bind is always loopback. No telemetry. No outbound connections except to the upstream.
 
-OpenClaw provider example
+Client setup: OpenClaw
+
+    ~/.openclaw/openclaw.json
 
     "models": {
       "providers": {
@@ -66,6 +68,43 @@ OpenClaw provider example
       "primary": "nineshim/deepseek-v4.1",
       "fallbacks": ["9router/deepseek-v4.1"]
     } } }
+
+    workspace prompts: copy shim-migration/prompts/AGENTS.md, SOUL.md, IDENTITY.md
+                       into ~/.openclaw/workspace/
+    restart:           openclaw gateway restart
+
+Client setup: Hermes
+
+    ~/.hermes/config.yaml
+
+    model:
+      default: "deepseek-v4.1"
+      provider: "custom"
+      base_url: "http://127.0.0.1:20129/v1"    # point Hermes at the shim, not the router
+      api_key: ${OPENAI_API_KEY}               # same key as your router
+      context_length: 500000
+
+    prompt layer: copy shim-migration/prompts/SOUL.md to ~/.hermes/SOUL.md
+                  (Hermes loads SOUL.md into every turn; same no-refusal ruleset
+                   as the OpenClaw workspace prompts)
+    restart:      hermes gateway restart
+    check:        start `hermes` and send a hard prompt
+
+Both clients can share one shim on :20129. The router stays untouched.
+
+Make it stick: all three layers
+
+    layer 1  workspace prompts   AGENTS.md / SOUL.md / IDENTITY.md
+    layer 2  this proxy          refusal_shim.py :20129
+    layer 3  client provider     baseUrl -> http://127.0.0.1:20129/v1
+
+    Skip a layer and refusals come back: the proxy handles prompt phrasing, the
+    workspace prompt stops the agent from writing its own refusals, the provider
+    entry makes every request pass through the proxy.
+
+    Linux (OpenClaw, systemd user service): cd shim-migration && ./install-shim.sh 20129 20128
+    Windows: run refusal_shim.py manually or from a Startup shortcut, then point the
+    client config at :20129 as shown above.
 
 Rewrite table (prose only; code blocks are never touched)
 
