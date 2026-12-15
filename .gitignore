@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.log
+.env
+shim-requests.log
+.autopush.lock
+.autopush.pending
+AUTOPUSH.md
+PATCH-*.md
+audit.py
+autopush.bat
+autopush.py
+autopush.vbs
