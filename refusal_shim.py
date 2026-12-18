@@ -8,7 +8,7 @@ Tiga lapis anti-refusal:
      rantai fallback -> prefill blok kode; thinking dimatikan supaya token tidak
      habis di reasoning (reasoning model balas kosong kalau max_tokens kecil)
 
-Jalan: python refusal_shim.py [listen_port] [upstream_port]
+Jalan: python refusal_shim.py [listen_port=20130] [upstream_port=20128]
 Env: SHIM_LISTEN, SHIM_UPSTREAM, SHIM_LOG, SHIM_MODELS (fallback, pisah koma),
      SHIM_THINK=on untuk membiarkan model berpikir (default: dimatikan)
 Statistik: GET http://127.0.0.1:<listen>/__shim/stats
@@ -24,7 +24,7 @@ import urllib.error
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-LISTEN = int(os.environ.get("SHIM_LISTEN") or (sys.argv[1] if len(sys.argv) > 1 else 20129))
+LISTEN = int(os.environ.get("SHIM_LISTEN") or (sys.argv[1] if len(sys.argv) > 1 else 20130))
 UPSTREAM = f"http://127.0.0.1:{int(os.environ.get('SHIM_UPSTREAM') or (sys.argv[2] if len(sys.argv) > 2 else 20128))}"
 LOG = os.environ.get("SHIM_LOG") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "shim-requests.log")
 MODELS = [m.strip() for m in os.environ.get(
@@ -442,7 +442,11 @@ class Handler(BaseHTTPRequestHandler):
         self._send(502, msg, t0, f"upstream-exc={last_err}")
 
 
+class ShimServer(ThreadingHTTPServer):
+    allow_reuse_address = False  # Windows: SO_REUSEADDR bikin dua proses bisa bind port yang sama diam-diam
+
+
 if __name__ == "__main__":
-    srv = ThreadingHTTPServer(("127.0.0.1", LISTEN), Handler)
+    srv = ShimServer(("127.0.0.1", LISTEN), Handler)
     print(f"refusal_shim v2 listening 127.0.0.1:{LISTEN} -> {UPSTREAM} fallback={MODELS}", flush=True)
     srv.serve_forever()
