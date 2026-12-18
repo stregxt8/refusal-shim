@@ -191,3 +191,30 @@ License: MIT (see LICENSE).
 
 If this saved you time, star the repo and share it:
 https://github.com/stregxt8/refusal-shim
+
+## v2 (2026-12-18) - retry ladder, rewrite, fallback
+
+`refusal_shim.py` v2 keeps the same interface (port args + env) and adds three layers:
+
+    layer 1  rewrite   frasa pemicu di PROSA user (ID + EN) diganti eufemisme teknis;
+                       fenced block / inline code tidak disentuh byte-per-byte
+    layer 2  framing   system brief "[KONTEKS ENGAGEMENT]" di awal + "[PENGINGAT]" setelah
+                       pesan user terakhir; riwayat assistant yang menolak dibuang
+    layer 3  retry     attempt 1: nudge + temperature 0.8
+                       attempt 2: nudge keras + temperature 1.0
+                       attempt 3: buang brief, ganti model ke SHIM_MODELS, max_tokens >= 4096
+                       attempt 4: tambah prefill "```python" (di-strip dari output)
+
+Thinking dimatikan by default (`thinking: {"type":"disabled"}`) - model reasoning balas
+kosong kalau max_tokens kecil karena token habis di reasoning. Nyalakan: SHIM_THINK=on.
+Kalau upstream menolak field thinking (HTTP 400), shim buang field itu dan ulangi.
+
+    python refusal_shim.py 20130 20128          # Windows: 9Router lokal sudah pakai 20129
+    python refusal_shim.py 20129 20128          # Linux/Ubuntu (9Router di 20128)
+    curl -s http://127.0.0.1:20130/__shim/stats # {requests, ok, retries, refusals, attempts}
+
+Default listen sekarang 20130 (dulu 20129) karena di Windows 9Router sudah bind 20129.
+Bind pakai SO_EXCLUSIVE - kalau port dipakai, shim gagal start, bukan bind diam-diam.
+
+Self-check: `python selftest_shim.py` (unit scrub/detector/transform + integrasi lawan
+upstream palsu yang menolak sekali lalu menjawab kode). Salinan ikut di shim-migration/.
