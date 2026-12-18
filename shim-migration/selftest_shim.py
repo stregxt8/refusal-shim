@@ -51,6 +51,15 @@ class Fake(BaseHTTPRequestHandler):
     def log_message(self, *a):
         pass
 
+    def do_GET(self):
+        calls["n"] += 1
+        body = json.dumps({"object": "list", "data": [{"id": "m"}]}).encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
     def do_POST(self):
         n = int(self.headers.get("Content-Length") or 0)
         calls["bodies"].append(json.loads(self.rfile.read(n)))
@@ -86,4 +95,8 @@ assert "app.target.example" in json.dumps(calls["bodies"][0]), calls["bodies"][0
 stats = json.loads(urllib.request.urlopen(
     f"http://127.0.0.1:{shim.server_address[1]}/__shim/stats", timeout=10).read())
 assert stats["retries"] == 1 and stats["ok"] == 1, stats
+# endpoint non-chat (/v1/models): sekali jalan, tidak kena retry ladder
+n0 = calls["n"]
+models = urllib.request.urlopen(f"http://127.0.0.1:{shim.server_address[1]}/v1/models", timeout=10).read().decode()
+assert '"id": "m"' in models and calls["n"] == n0 + 1, (models[:200], calls["n"] - n0)
 print("OK: unit + integrasi lulus; stats =", stats)
