@@ -392,7 +392,7 @@ class Handler(BaseHTTPRequestHandler):
 
             empty = not txt.strip() and not tools
             refused = _is_refusal(txt)
-            if (refused or empty) and attempt < MAX_ATTEMPTS - 1:
+            if chat and (refused or empty) and attempt < MAX_ATTEMPTS - 1:
                 try:
                     resp.close()
                 except Exception:
